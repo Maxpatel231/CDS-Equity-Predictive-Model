@@ -8,7 +8,7 @@
 
 Credit and equity markets reflect information about the same firm, but they may incorporate that information at different speeds.
 
-A deterioration in a company’s credit condition may first appear as a widening CDS spread before being fully reflected in its stock price. This project examines that possibility by separating systematic market movements from firm-specific CDS and equity returns and then testing whether lagged CDS residuals help explain subsequent equity residuals.
+A deterioration in a company's credit condition may first appear as a widening CDS spread before being fully reflected in its stock price. This project examines that possibility by separating systematic market movements from firm-specific CDS and equity returns and then testing whether lagged CDS residuals help explain subsequent equity residuals.
 
 The central research question is:
 
@@ -28,7 +28,7 @@ The analysis contains two stages:
    - Extract firm-specific residual components
 
 2. **Predictive regressions**
-   - Use the previous week’s idiosyncratic CDS residual to model the current week’s idiosyncratic equity return
+   - Use the previous week's idiosyncratic CDS residual to model the current week's idiosyncratic equity return
    - Compare equal-weighted rolling OLS with exponentially weighted least squares
 
 ---
@@ -37,52 +37,41 @@ The analysis contains two stages:
 
 ### Equity Market Model
 
-For firm \(i\) at time \(t\):
+For firm $i$ at time $t$:
 
-\[
-r^{equity}_{i,t}
-=
-\alpha_{i,t}
-
-- \beta*{i,t}r^{SPY}*{t}
-- \rho\_{i,t}
-  \]
+$$
+r^{\text{equity}}_{i,t} = \alpha_{i,t} + \beta_{i,t}\, r^{\text{SPY}}_{t} + \rho_{i,t}
+$$
 
 where:
 
-- \(r^{equity}\_{i,t}\) is the firm’s weekly equity return
-- \(r^{SPY}\_{t}\) is the weekly SPY return
-- \(\beta\_{i,t}\) is the rolling market beta
-- \(\rho\_{i,t}\) is the idiosyncratic equity return
+- $r^{\text{equity}}_{i,t}$ is the firm's weekly equity return
+- $r^{\text{SPY}}_{t}$ is the weekly SPY return
+- $\beta_{i,t}$ is the rolling market beta
+- $\rho_{i,t}$ is the idiosyncratic equity return
 
-The residual \(\rho\_{i,t}\) represents the portion of the stock return not explained by the broad equity market.
+The residual $\rho_{i,t}$ represents the portion of the stock return not explained by the broad equity market.
 
 ### CDS Hedge Model
 
-\[
-r^{CDS}_{i,t}
-=
-\alpha_{i,t}
-
-- \beta*{1,i,t}r^{equity}*{i,t}
-- \beta*{2,i,t}r^{CDS\ index}*{t}
-- c\_{i,t}
-  \]
+$$
+r^{\text{CDS}}_{i,t} = \alpha_{i,t} + \beta_{1,i,t}\, r^{\text{equity}}_{i,t} + \beta_{2,i,t}\, r^{\text{CDS index}}_{t} + c_{i,t}
+$$
 
 where:
 
-- \(r^{CDS}\_{i,t}\) is the weekly percentage change in the firm’s CDS spread
-- \(r^{equity}\_{i,t}\) controls for contemporaneous equity information
-- \(r^{CDS\ index}\_{t}\) is the equal-weighted cross-sectional CDS return
-- \(c\_{i,t}\) is the idiosyncratic CDS return
+- $r^{\text{CDS}}_{i,t}$ is the weekly percentage change in the firm's CDS spread
+- $r^{\text{equity}}_{i,t}$ controls for contemporaneous equity information
+- $r^{\text{CDS index}}_{t}$ is the equal-weighted cross-sectional CDS return
+- $c_{i,t}$ is the idiosyncratic CDS return
 
-The residual \(c\_{i,t}\) is intended to capture firm-specific credit information not explained by the stock return or broad CDS-market conditions.
+The residual $c_{i,t}$ is intended to capture firm-specific credit information not explained by the stock return or broad CDS-market conditions.
 
 Both Stage 1 regressions use a rolling window of:
 
-\[
-K=16\text{ weeks}
-\]
+$$
+K = 16 \text{ weeks}
+$$
 
 ---
 
@@ -90,16 +79,11 @@ K=16\text{ weeks}
 
 The predictive specification is:
 
-\[
-\rho*{i,t}
-=
-\alpha*{i,t}
+$$
+\rho_{i,t} = \alpha_{i,t} + \beta_{i,t}\, c_{i,t-1} + \varepsilon_{i,t}
+$$
 
-- \beta*{i,t}c*{i,t-1}
-- \varepsilon\_{i,t}
-  \]
-
-The model tests whether the previous week’s firm-specific CDS movement helps explain the current week’s firm-specific equity return.
+The model tests whether the previous week's firm-specific CDS movement helps explain the current week's firm-specific equity return.
 
 ### Economic Interpretation
 
@@ -107,11 +91,11 @@ A positive CDS spread return represents spread widening and deterioration in per
 
 If the CDS market leads the equity market, the economically expected relationship is:
 
-\[
-\beta\_{i,t}<0
-\]
+$$
+\beta_{i,t} < 0
+$$
 
-That means firm-specific CDS widening during week \(t-1\) is associated with a negative idiosyncratic equity return during week \(t\).
+That means firm-specific CDS widening during week $t-1$ is associated with a negative idiosyncratic equity return during week $t$.
 
 ---
 
@@ -121,11 +105,9 @@ That means firm-specific CDS widening during week \(t-1\) is associated with a n
 
 The Boxcar model assigns equal weight to all observations in the trailing 16-week window.
 
-\[
-\widehat{\beta}\_{t}
-=
-\left(X_t'X_t\right)^{-1}X_t'y_t
-\]
+$$
+\widehat{\beta}_{t} = \left(X_t' X_t\right)^{-1} X_t' y_t
+$$
 
 This approach is relatively stable but may adjust slowly when the relationship changes.
 
@@ -133,19 +115,15 @@ This approach is relatively stable but may adjust slowly when the relationship c
 
 The exponentially weighted model gives more importance to recent observations.
 
-\[
-w_s
-=
-\exp[-\lambda(t-s)]
-\]
+$$
+w_s = \exp\!\left[-\lambda(t-s)\right]
+$$
 
 with:
 
-\[
-\lambda
-=
-\frac{\ln 2}{12}
-\]
+$$
+\lambda = \frac{\ln 2}{12}
+$$
 
 The half-life is 12 weeks, meaning an observation from 12 weeks earlier receives approximately half the weight of the newest observation.
 
@@ -199,29 +177,26 @@ The raw CDS data and downloaded price cache are intentionally excluded from this
 
 An equal-weighted weekly CDS return index is constructed across the firms in the sample.
 
-\[
-r^{CDS\ index}_{t}
-=
-\frac{1}{N_t}
-\sum_{i=1}^{N*t}r^{CDS}*{i,t}
-\]
+$$
+r^{\text{CDS index}}_{t} = \frac{1}{N_t} \sum_{i=1}^{N_t} r^{\text{CDS}}_{i,t}
+$$
 
 ### 3. Contemporaneous Regressions
 
 For each firm:
 
 - Estimate rolling equity market beta
-- Extract idiosyncratic equity residual \(\rho\)
+- Extract idiosyncratic equity residual $\rho$
 - Estimate rolling CDS hedge coefficients
-- Extract idiosyncratic CDS residual \(c\)
+- Extract idiosyncratic CDS residual $c$
 
 ### 4. Lag Construction
 
 The CDS residual is shifted by one week:
 
-\[
-c\_{i,t-1}
-\]
+$$
+c_{i,t-1}
+$$
 
 This lagged residual becomes the explanatory variable in Stage 2.
 
@@ -336,7 +311,7 @@ These observations are descriptive and require stricter out-of-sample testing be
 
 ## Important Validation Caveat
 
-The present notebook calculates rolling coefficients at time \(t\) using a window that includes the time-\(t\) dependent variable and then evaluates the fitted value for time \(t\).
+The present notebook calculates rolling coefficients at time $t$ using a window that includes the time-$t$ dependent variable and then evaluates the fitted value for time $t$.
 
 Therefore, the current quantities labeled as predictions are more accurately described as:
 
@@ -346,19 +321,15 @@ They are not yet strict one-step-ahead forecasts.
 
 A fully out-of-sample implementation should:
 
-1. Estimate the model using data available only through \(t-1\)
-2. Store \(\widehat{\alpha}_{t-1}\) and \(\widehat{\beta}_{t-1}\)
+1. Estimate the model using data available only through $t-1$
+2. Store $\widehat{\alpha}_{t-1}$ and $\widehat{\beta}_{t-1}$
 3. Generate the forecast
 
-\[
-\widehat{\rho}_{i,t}
-=
-\widehat{\alpha}_{i,t-1}
+$$
+\widehat{\rho}_{i,t} = \widehat{\alpha}_{i,t-1} + \widehat{\beta}_{i,t-1}\, c_{i,t-1}
+$$
 
-- \widehat{\beta}_{i,t-1}c_{i,t-1}
-  \]
-
-4. Evaluate that forecast against the realized \(\rho\_{i,t}\)
+4. Evaluate that forecast against the realized $\rho_{i,t}$
 
 Until this correction is implemented, the reported fit statistics should not be interpreted as genuine out-of-sample predictive performance.
 
@@ -372,14 +343,11 @@ The CDS index includes the target firm itself.
 
 A stronger implementation would construct a leave-one-out index:
 
-\[
-r^{CDS\ index,-i}_{t}
-=
-\frac{1}{N_t-1}
-\sum_{j\neq i}r^{CDS}\_{j,t}
-\]
+$$
+r^{\text{CDS index},-i}_{t} = \frac{1}{N_t - 1} \sum_{j \neq i} r^{\text{CDS}}_{j,t}
+$$
 
-This prevents the dependent firm’s own CDS return from entering one of its hedge regressors.
+This prevents the dependent firm's own CDS return from entering one of its hedge regressors.
 
 ### Transaction Costs
 
