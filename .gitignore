@@ -1,0 +1,19 @@
+# Private and licensed data
+data/
+cache/
+
+# Large generated results
+outputs/*.parquet
+outputs/full_results.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env

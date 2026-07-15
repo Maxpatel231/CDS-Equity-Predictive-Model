@@ -1,0 +1,12 @@
+pandas
+numpy
+polars
+numba
+joblib
+matplotlib
+seaborn
+scipy
+yfinance
+statsmodels
+pyarrow
+jupyter
